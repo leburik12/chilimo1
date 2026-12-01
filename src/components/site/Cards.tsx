@@ -1,0 +1,94 @@
+import { Link } from "@tanstack/react-router";
+import { Clock, Heart, MapPin, Star, Users } from "lucide-react";
+import { useState } from "react";
+import type { Destination, EventItem, Tour } from "@/lib/data";
+import { formatPrice } from "@/lib/data";
+import { cn } from "@/lib/utils";
+
+export function FavButton({ className }: { className?: string }) {
+  const [on, setOn] = useState(false);
+  return (
+    <button aria-label="Save" onClick={(e) => { e.preventDefault(); setOn(!on); }} className={cn("grid size-9 place-items-center rounded-full bg-card/90 backdrop-blur", className)}>
+      <Heart className={cn("size-4", on ? "fill-primary text-primary" : "text-foreground")} />
+    </button>
+  );
+}
+
+export function DestinationCard({ d, tall }: { d: Destination; tall?: boolean }) {
+  return (
+    <Link to="/destinations/$slug" params={{ slug: d.slug }} className={cn("group relative block overflow-hidden rounded-3xl shadow-soft", tall ? "aspect-[3/4]" : "aspect-[4/3]")}>
+      <img src={d.image} alt={d.name} loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+      <div className="absolute inset-0 bg-card-overlay" />
+      <FavButton className="absolute right-4 top-4" />
+      <span className="absolute left-4 top-4 rounded-full bg-card/90 px-3 py-1 text-xs font-bold text-foreground">{d.category}{d.unesco && " · UNESCO"}</span>
+      <div className="absolute inset-x-0 bottom-0 p-6 text-ink-foreground">
+        <p className="font-display text-sm text-gold">{d.amharic}</p>
+        <h3 className="text-2xl font-medium">{d.name}</h3>
+        <p className="mt-1 line-clamp-1 text-sm text-ink-foreground/75">{d.tagline}</p>
+        <div className="mt-3 flex items-center gap-4 text-xs text-ink-foreground/80"><span className="flex items-center gap-1"><MapPin className="size-3.5" />{d.region}</span><span className="flex items-center gap-1"><Star className="size-3.5 fill-gold text-gold" />{d.rating}</span></div>
+      </div>
+    </Link>
+  );
+}
+
+export function TourCard({ t }: { t: Tour }) {
+  return (
+    <Link to="/tours/$slug" params={{ slug: t.slug }} className="group flex flex-col overflow-hidden rounded-3xl border bg-card shadow-soft transition-shadow hover:shadow-lift">
+      <div className="relative aspect-[16/10] overflow-hidden">
+        <img src={t.image} alt={t.name} loading="lazy" className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        {t.badge && <span className="absolute left-4 top-4 rounded-full bg-gold-gradient px-3 py-1 text-xs font-bold text-gold-foreground">{t.badge}</span>}
+        <FavButton className="absolute right-4 top-4" />
+      </div>
+      <div className="flex flex-1 flex-col p-6">
+        <p className="eyebrow">{t.type}</p>
+        <h3 className="mt-2 text-xl font-medium">{t.name}</h3>
+        <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{t.summary}</p>
+        <div className="mt-4 flex flex-wrap gap-4 text-xs font-semibold text-muted-foreground">
+          <span className="flex items-center gap-1"><Clock className="size-3.5" />{t.days} days</span>
+          <span className="flex items-center gap-1"><Users className="size-3.5" />Max {t.groupMax}</span>
+          <span className="flex items-center gap-1"><Star className="size-3.5 fill-gold text-gold" />{t.rating} ({t.reviews})</span>
+        </div>
+        <div className="mt-auto flex items-end justify-between border-t pt-4 mt-5">
+          <span className="text-xs text-muted-foreground">From<span className="block font-display text-2xl text-foreground">{formatPrice(t.priceUSD)}</span>per person</span>
+          <span className="rounded-full border px-3 py-1 text-xs font-bold">{t.difficulty}</span>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+export function EventCard({ e }: { e: EventItem }) {
+  const d = new Date(e.date);
+  return (
+    <div className="group flex overflow-hidden rounded-3xl border bg-card shadow-soft">
+      <div className="relative w-2/5 shrink-0 overflow-hidden">
+        <img src={e.image} alt={e.name} loading="lazy" className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        <div className="absolute left-3 top-3 rounded-2xl bg-card px-3 py-2 text-center shadow-soft">
+          <span className="block font-display text-2xl leading-none">{d.getUTCDate()}</span>
+          <span className="text-[0.6rem] font-bold uppercase tracking-widest text-primary">{d.toLocaleString("en", { month: "short", timeZone: "UTC" })}</span>
+        </div>
+      </div>
+      <div className="flex flex-col p-5">
+        <p className="eyebrow">{e.kind}</p>
+        <h3 className="mt-1 text-lg font-medium">{e.name}</h3>
+        <p className="font-display text-sm text-primary">{e.amharic}</p>
+        <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{e.description}</p>
+        <p className="mt-auto pt-3 flex items-center gap-1 text-xs font-semibold"><MapPin className="size-3.5 text-primary" />{e.location} · {e.dateLabel}</p>
+        {e.tour && <Link to="/tours/$slug" params={{ slug: e.tour }} className="mt-2 text-sm font-bold text-primary">See festival tour →</Link>}
+      </div>
+    </div>
+  );
+}
+
+export function SectionHead({ eyebrow, title, intro, action }: { eyebrow: string; title: string; intro?: string; action?: React.ReactNode }) {
+  return (
+    <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+      <div className="max-w-2xl">
+        <p className="eyebrow">{eyebrow}</p>
+        <h2 className="mt-3 text-4xl font-medium md:text-5xl">{title}</h2>
+        {intro && <p className="mt-4 text-muted-foreground">{intro}</p>}
+      </div>
+      {action}
+    </div>
+  );
+}
