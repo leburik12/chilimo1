@@ -1,7 +1,14 @@
 // src/components/tours/TourRouteMap.tsx
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Map, Marker, NavigationControl, LngLatBounds, GeoJSONSource, LngLatBoundsLike } from "maplibre-gl";
+
+// import { Map, Marker, NavigationControl, LngLatBounds, GeoJSONSource, LngLatBoundsLike } from "maplibre-gl";
+// import "maplibre-gl/dist/maplibre-gl.css";
+import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+
+if (typeof window !== "undefined") maplibregl.setWorkerUrl(workerUrl);
+
 import { Layers, MapPin } from "lucide-react";
 import { COORDS, routeLineString, type TourStop } from "@/lib/coordinates";
 import { cn } from "@/lib/utils";
@@ -36,8 +43,8 @@ export function TourRouteMap({
     className?: string;
 }) {
     const containerRef = useRef<HTMLDivElement>(null);
-    const mapRef = useRef<Map | null>(null);
-    const markersRef = useRef<Marker[]>([]);
+    const mapRef = useRef<maplibregl.Map | null>(null);
+    const markersRef = useRef<maplibregl.Marker[]>([]);
     const [failed, setFailed] = useState(false);
     const [showList, setShowList] = useState(false);
 
@@ -54,9 +61,9 @@ export function TourRouteMap({
     useEffect(() => {
         if (!containerRef.current || mapRef.current) return;
 
-        let map: Map;
+        let map: maplibregl.Map;
         try {
-            map = new Map({
+            map = new maplibregl.Map({
                 container: containerRef.current,
                 style: STYLE_URL,
                 center: [38.7, 9.6],
@@ -70,7 +77,7 @@ export function TourRouteMap({
         }
 
         map.addControl(
-            new NavigationControl({ showCompass: false }),
+            new maplibregl.NavigationControl({ showCompass: false }),
             "top-right",
         );
 
@@ -115,7 +122,7 @@ export function TourRouteMap({
             } as const;
 
             const existing = map.getSource("route") as
-                | GeoJSONSource
+                | maplibregl.GeoJSONSource
                 | undefined;
 
             if (existing) {
@@ -189,7 +196,7 @@ export function TourRouteMap({
                 }
                 el.addEventListener("click", () => onStopSelect(s.slug));
 
-                const marker = new Marker({ element: el })
+                const marker = new maplibregl.Marker({ element: el })
                     .setLngLat([s.lng, s.lat])
                     .addTo(map);
                 markersRef.current.push(marker);
@@ -198,9 +205,9 @@ export function TourRouteMap({
             // Fit bounds — only when day filter changes, not on activeStop
             const fitKey = activeDay == null ? "all" : `d${activeDay}`;
             if ((map as any)._chlFitKey !== fitKey && visible.length) {
-                const b = new LngLatBounds();
+                const b = new maplibregl.LngLatBounds();
                 visible.forEach((s) => b.extend([s.lng, s.lat]));
-                map.fitBounds(b as LngLatBoundsLike, {
+                map.fitBounds(b as maplibregl.LngLatBoundsLike, {
                     padding: 70,
                     maxZoom: 10,
                     duration: 700,
