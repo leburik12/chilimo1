@@ -98,6 +98,47 @@ export const destinations: Destination[] = [
     highlights: ["National Museum — Lucy", "Unity Park & the Palace", "Entoto Park", "Merkato, Africa's largest open market", "Traditional coffee ceremony"],
     nearby: ["Bole International Airport", "Debre Libanos", "Wenchi crater lake"], rating: 4.75, reviews: 1890,
   },
+
+  {
+    slug: "harar", name: "Harar Jugol", amharic: "ሐረር", region: "Harari", category: "Cultural",
+    tagline: "The fourth holiest city of Islam, walled and ancient",
+    description: "A UNESCO-listed walled city of 82 mosques, 102 shrines and 5 gates. Hyenas are fed by hand at dusk beyond the walls; the old town's alleyways hold centuries of trade, coffee and poetry. Arthur Rimbaud lived here.",
+    image: coffee, lat: 9.3117, lng: 42.1181, bestTime: "October – March", altitude: "1,885 m",
+    highlights: ["Jugol walled city (UNESCO)", "Hyena feeding at Fallana Gate", "Rimbaud House", "Arthur Rimbaud Cultural Centre", "Harari coffee ceremony", "Emir Abdullahi's tomb"],
+    nearby: ["Dire Dawa", "Harar Brewery", "Konso (further south)"], rating: 4.82, reviews: 412, unesco: true,
+  },
+  {
+    slug: "gambela", name: "Gambela National Park", amharic: "ጋምቤላ", region: "Gambela", category: "Nature",
+    tagline: "Ethiopia's riverine wilderness — Nile lechwe and Nuer culture",
+    description: "A vast wetland park where the Baro and Akobo rivers braid across savannah. Home to Nile lechwe, white-eared kob and the Nuer and Anuak peoples. Ethiopia's least-visited park — the definition of off the beaten path.",
+    image: omo, lat: 8.25, lng: 34.58, bestTime: "November – March", altitude: "450 – 600 m",
+    highlights: ["Nile lechwe herds", "Baro River boat safari", "Nuer village visits", "Birding (400+ species)", "Anuak fishing villages"],
+    nearby: ["Gambela town", "Baro River", "Akobo (South Sudan border)"], rating: 4.71, reviews: 87,
+  },
+  {
+    slug: "benishangul", name: "Benishangul-Gumuz", amharic: "ቤንሻንጉል ጉሙዝ", region: "Benishangul-Gumuz", category: "Adventure",
+    tagline: "The Blue Nile gorge and Ethiopia's wild west",
+    description: "A frontier region of granite outcrops, the Blue Nile's deepest gorge and the recently-reopened Grand Ethiopian Renaissance Dam viewpoint. Rare wildlife, remote Gumuz villages and extraordinary river scenery.",
+    image: bluenile, lat: 10.5, lng: 34.85, bestTime: "November – February", altitude: "580 – 2,700 m",
+    highlights: ["Blue Nile Gorge overlook", "GERD visitor centre (opening 2027)", "Gumuz cultural encounters", "Benishangul hills trekking", "Blue Nile rafting (expert only)"],
+    nearby: ["Assosa", "Blue Nile Falls (downstream)", "Addis Ababa (road)"], rating: 4.65, reviews: 54,
+  },
+  {
+    slug: "dire-dawa", name: "Dire Dawa", amharic: "ድሬ ዳዋ", region: "Dire Dawa", category: "Cultural",
+    tagline: "Where the railway meets the desert",
+    description: "Ethiopia's second city, born in 1902 when the French-built Addis–Djibouti railway chose this spot. A blend of Harari, Oromo, Somali and French colonial influences; famous for its market, its heat and its proximity to Harar.",
+    image: coffee, lat: 9.6, lng: 41.8667, bestTime: "October – March", altitude: "1,260 m",
+    highlights: ["Keat Bare market", "Old railway station", "Kefira district", "Camel market (Sunday)", "Day trip to Harar"],
+    nearby: ["Harar (54 km)", "Awash National Park", "Dengego hills"], rating: 4.6, reviews: 198,
+  },
+  {
+    slug: "somali-region", name: "Somali Region — Jijiga & Awash", amharic: "ሶማሌ", region: "Somali", category: "Adventure",
+    tagline: "Desert plains, camel markets and Awash wildlife",
+    description: "Ethiopia's vast eastern lowlands. Jijiga is the gateway to camel markets and Ogaden landscapes; southward, Awash National Park shelters the endemic beisa oryx and Soemmerring's gazelle beneath Fantale's volcanic cone.",
+    image: danakil, lat: 9.35, lng: 42.8, bestTime: "November – February", altitude: "400 – 1,600 m",
+    highlights: ["Jijiga camel market", "Awash National Park", "Fantale volcano", "Awash Falls", "Beisa oryx and Soemmerring's gazelle"],
+    nearby: ["Harar (207 km)", "Dire Dawa", "Awash town"], rating: 4.58, reviews: 63,
+  },
 ];
 
 export interface ItineraryDay { day: number; title: string; location: string; detail: string; stay: string }

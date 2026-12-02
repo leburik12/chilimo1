@@ -17,6 +17,17 @@ import { Route as EventsRouteImport } from './routes/events'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as PlanATripRouteImport } from './routes/plan-a-trip'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as AccountIndexRouteImport } from './routes/account.index'
+import { Route as AccountBookingsRouteImport } from './routes/account.bookings'
+import { Route as AccountItinerariesRouteImport } from './routes/account.itineraries'
+import { Route as AccountNotificationsRouteImport } from './routes/account.notifications'
+import { Route as AccountPaymentsRouteImport } from './routes/account.payments'
+import { Route as AccountPrivacyRouteImport } from './routes/account.privacy'
+import { Route as AccountProfileRouteImport } from './routes/account.profile'
+import { Route as AccountReviewsRouteImport } from './routes/account.reviews'
+import { Route as AccountSavedRouteImport } from './routes/account.saved'
+import { Route as AccountSecurityRouteImport } from './routes/account.security'
+import { Route as AccountSupportRouteImport } from './routes/account.support'
 import { Route as AuthLoginRouteImport } from './routes/auth.login'
 import { Route as AuthRegisterRouteImport } from './routes/auth.register'
 import { Route as BookTourSlugRouteImport } from './routes/book.$tourSlug'
@@ -24,6 +35,10 @@ import { Route as DestinationsIndexRouteImport } from './routes/destinations.ind
 import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slug'
 import { Route as ToursIndexRouteImport } from './routes/tours.index'
 import { Route as ToursSlugRouteImport } from './routes/tours.$slug'
+import { Route as AccountBookingsRefRouteImport } from './routes/account.bookings.$ref'
+import { Route as AccountItinerariesIdRouteImport } from './routes/account.itineraries.$id'
+import { Route as AccountPaymentsIdRouteImport } from './routes/account.payments.$id'
+import { Route as AccountSupportTicketIdRouteImport } from './routes/account.support.$ticketId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -65,6 +80,61 @@ const SearchRoute = SearchRouteImport.update({
   path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountIndexRoute = AccountIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountBookingsRoute = AccountBookingsRouteImport.update({
+  id: '/bookings',
+  path: '/bookings',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountItinerariesRoute = AccountItinerariesRouteImport.update({
+  id: '/itineraries',
+  path: '/itineraries',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountNotificationsRoute = AccountNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountPaymentsRoute = AccountPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountPrivacyRoute = AccountPrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountProfileRoute = AccountProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountReviewsRoute = AccountReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountSavedRoute = AccountSavedRouteImport.update({
+  id: '/saved',
+  path: '/saved',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountSecurityRoute = AccountSecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountSupportRoute = AccountSupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => AccountRoute,
+} as any)
 const AuthLoginRoute = AuthLoginRouteImport.update({
   id: '/auth/login',
   path: '/auth/login',
@@ -100,58 +170,122 @@ const ToursSlugRoute = ToursSlugRouteImport.update({
   path: '/tours/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountBookingsRefRoute = AccountBookingsRefRouteImport.update({
+  id: '/$ref',
+  path: '/$ref',
+  getParentRoute: () => AccountBookingsRoute,
+} as any)
+const AccountItinerariesIdRoute = AccountItinerariesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AccountItinerariesRoute,
+} as any)
+const AccountPaymentsIdRoute = AccountPaymentsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AccountPaymentsRoute,
+} as any)
+const AccountSupportTicketIdRoute = AccountSupportTicketIdRouteImport.update({
+  id: '/$ticketId',
+  path: '/$ticketId',
+  getParentRoute: () => AccountSupportRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/account': typeof AccountRoute
+  '/account': typeof AccountRouteWithChildren
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
   '/map': typeof MapRoute
   '/plan-a-trip': typeof PlanATripRoute
   '/search': typeof SearchRoute
+  '/account/bookings': typeof AccountBookingsRouteWithChildren
+  '/account/itineraries': typeof AccountItinerariesRouteWithChildren
+  '/account/notifications': typeof AccountNotificationsRoute
+  '/account/payments': typeof AccountPaymentsRouteWithChildren
+  '/account/privacy': typeof AccountPrivacyRoute
+  '/account/profile': typeof AccountProfileRoute
+  '/account/reviews': typeof AccountReviewsRoute
+  '/account/saved': typeof AccountSavedRoute
+  '/account/security': typeof AccountSecurityRoute
+  '/account/support': typeof AccountSupportRouteWithChildren
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
   '/book/$tourSlug': typeof BookTourSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/tours/$slug': typeof ToursSlugRoute
+  '/account/': typeof AccountIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
   '/tours/': typeof ToursIndexRoute
+  '/account/bookings/$ref': typeof AccountBookingsRefRoute
+  '/account/itineraries/$id': typeof AccountItinerariesIdRoute
+  '/account/payments/$id': typeof AccountPaymentsIdRoute
+  '/account/support/$ticketId': typeof AccountSupportTicketIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/account': typeof AccountRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
   '/map': typeof MapRoute
   '/plan-a-trip': typeof PlanATripRoute
   '/search': typeof SearchRoute
+  '/account/bookings': typeof AccountBookingsRouteWithChildren
+  '/account/itineraries': typeof AccountItinerariesRouteWithChildren
+  '/account/notifications': typeof AccountNotificationsRoute
+  '/account/payments': typeof AccountPaymentsRouteWithChildren
+  '/account/privacy': typeof AccountPrivacyRoute
+  '/account/profile': typeof AccountProfileRoute
+  '/account/reviews': typeof AccountReviewsRoute
+  '/account/saved': typeof AccountSavedRoute
+  '/account/security': typeof AccountSecurityRoute
+  '/account/support': typeof AccountSupportRouteWithChildren
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
   '/book/$tourSlug': typeof BookTourSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/tours/$slug': typeof ToursSlugRoute
+  '/account': typeof AccountIndexRoute
   '/destinations': typeof DestinationsIndexRoute
   '/tours': typeof ToursIndexRoute
+  '/account/bookings/$ref': typeof AccountBookingsRefRoute
+  '/account/itineraries/$id': typeof AccountItinerariesIdRoute
+  '/account/payments/$id': typeof AccountPaymentsIdRoute
+  '/account/support/$ticketId': typeof AccountSupportTicketIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/account': typeof AccountRoute
+  '/account': typeof AccountRouteWithChildren
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
   '/map': typeof MapRoute
   '/plan-a-trip': typeof PlanATripRoute
   '/search': typeof SearchRoute
+  '/account/bookings': typeof AccountBookingsRouteWithChildren
+  '/account/itineraries': typeof AccountItinerariesRouteWithChildren
+  '/account/notifications': typeof AccountNotificationsRoute
+  '/account/payments': typeof AccountPaymentsRouteWithChildren
+  '/account/privacy': typeof AccountPrivacyRoute
+  '/account/profile': typeof AccountProfileRoute
+  '/account/reviews': typeof AccountReviewsRoute
+  '/account/saved': typeof AccountSavedRoute
+  '/account/security': typeof AccountSecurityRoute
+  '/account/support': typeof AccountSupportRouteWithChildren
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
   '/book/$tourSlug': typeof BookTourSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/tours/$slug': typeof ToursSlugRoute
+  '/account/': typeof AccountIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
   '/tours/': typeof ToursIndexRoute
+  '/account/bookings/$ref': typeof AccountBookingsRefRoute
+  '/account/itineraries/$id': typeof AccountItinerariesIdRoute
+  '/account/payments/$id': typeof AccountPaymentsIdRoute
+  '/account/support/$ticketId': typeof AccountSupportTicketIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -164,30 +298,59 @@ export interface FileRouteTypes {
     | '/map'
     | '/plan-a-trip'
     | '/search'
+    | '/account/bookings'
+    | '/account/itineraries'
+    | '/account/notifications'
+    | '/account/payments'
+    | '/account/privacy'
+    | '/account/profile'
+    | '/account/reviews'
+    | '/account/saved'
+    | '/account/security'
+    | '/account/support'
     | '/auth/login'
     | '/auth/register'
     | '/book/$tourSlug'
     | '/destinations/$slug'
     | '/tours/$slug'
+    | '/account/'
     | '/destinations/'
     | '/tours/'
+    | '/account/bookings/$ref'
+    | '/account/itineraries/$id'
+    | '/account/payments/$id'
+    | '/account/support/$ticketId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
-    | '/account'
     | '/contact'
     | '/events'
     | '/map'
     | '/plan-a-trip'
     | '/search'
+    | '/account/bookings'
+    | '/account/itineraries'
+    | '/account/notifications'
+    | '/account/payments'
+    | '/account/privacy'
+    | '/account/profile'
+    | '/account/reviews'
+    | '/account/saved'
+    | '/account/security'
+    | '/account/support'
     | '/auth/login'
     | '/auth/register'
     | '/book/$tourSlug'
     | '/destinations/$slug'
     | '/tours/$slug'
+    | '/account'
     | '/destinations'
     | '/tours'
+    | '/account/bookings/$ref'
+    | '/account/itineraries/$id'
+    | '/account/payments/$id'
+    | '/account/support/$ticketId'
   id:
     | '__root__'
     | '/'
@@ -198,19 +361,34 @@ export interface FileRouteTypes {
     | '/map'
     | '/plan-a-trip'
     | '/search'
+    | '/account/bookings'
+    | '/account/itineraries'
+    | '/account/notifications'
+    | '/account/payments'
+    | '/account/privacy'
+    | '/account/profile'
+    | '/account/reviews'
+    | '/account/saved'
+    | '/account/security'
+    | '/account/support'
     | '/auth/login'
     | '/auth/register'
     | '/book/$tourSlug'
     | '/destinations/$slug'
     | '/tours/$slug'
+    | '/account/'
     | '/destinations/'
     | '/tours/'
+    | '/account/bookings/$ref'
+    | '/account/itineraries/$id'
+    | '/account/payments/$id'
+    | '/account/support/$ticketId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  AccountRoute: typeof AccountRoute
+  AccountRoute: typeof AccountRouteWithChildren
   ContactRoute: typeof ContactRoute
   EventsRoute: typeof EventsRoute
   MapRoute: typeof MapRoute
@@ -283,6 +461,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account/': {
+      id: '/account/'
+      path: '/'
+      fullPath: '/account/'
+      preLoaderRoute: typeof AccountIndexRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/bookings': {
+      id: '/account/bookings'
+      path: '/bookings'
+      fullPath: '/account/bookings'
+      preLoaderRoute: typeof AccountBookingsRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/itineraries': {
+      id: '/account/itineraries'
+      path: '/itineraries'
+      fullPath: '/account/itineraries'
+      preLoaderRoute: typeof AccountItinerariesRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/notifications': {
+      id: '/account/notifications'
+      path: '/notifications'
+      fullPath: '/account/notifications'
+      preLoaderRoute: typeof AccountNotificationsRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/payments': {
+      id: '/account/payments'
+      path: '/payments'
+      fullPath: '/account/payments'
+      preLoaderRoute: typeof AccountPaymentsRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/privacy': {
+      id: '/account/privacy'
+      path: '/privacy'
+      fullPath: '/account/privacy'
+      preLoaderRoute: typeof AccountPrivacyRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/profile': {
+      id: '/account/profile'
+      path: '/profile'
+      fullPath: '/account/profile'
+      preLoaderRoute: typeof AccountProfileRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/reviews': {
+      id: '/account/reviews'
+      path: '/reviews'
+      fullPath: '/account/reviews'
+      preLoaderRoute: typeof AccountReviewsRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/saved': {
+      id: '/account/saved'
+      path: '/saved'
+      fullPath: '/account/saved'
+      preLoaderRoute: typeof AccountSavedRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/security': {
+      id: '/account/security'
+      path: '/security'
+      fullPath: '/account/security'
+      preLoaderRoute: typeof AccountSecurityRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/support': {
+      id: '/account/support'
+      path: '/support'
+      fullPath: '/account/support'
+      preLoaderRoute: typeof AccountSupportRouteImport
+      parentRoute: typeof AccountRoute
+    }
     '/auth/login': {
       id: '/auth/login'
       path: '/auth/login'
@@ -332,13 +587,119 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToursSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account/bookings/$ref': {
+      id: '/account/bookings/$ref'
+      path: '/$ref'
+      fullPath: '/account/bookings/$ref'
+      preLoaderRoute: typeof AccountBookingsRefRouteImport
+      parentRoute: typeof AccountBookingsRoute
+    }
+    '/account/itineraries/$id': {
+      id: '/account/itineraries/$id'
+      path: '/$id'
+      fullPath: '/account/itineraries/$id'
+      preLoaderRoute: typeof AccountItinerariesIdRouteImport
+      parentRoute: typeof AccountItinerariesRoute
+    }
+    '/account/payments/$id': {
+      id: '/account/payments/$id'
+      path: '/$id'
+      fullPath: '/account/payments/$id'
+      preLoaderRoute: typeof AccountPaymentsIdRouteImport
+      parentRoute: typeof AccountPaymentsRoute
+    }
+    '/account/support/$ticketId': {
+      id: '/account/support/$ticketId'
+      path: '/$ticketId'
+      fullPath: '/account/support/$ticketId'
+      preLoaderRoute: typeof AccountSupportTicketIdRouteImport
+      parentRoute: typeof AccountSupportRoute
+    }
   }
 }
+
+interface AccountBookingsRouteChildren {
+  AccountBookingsRefRoute: typeof AccountBookingsRefRoute
+}
+
+const AccountBookingsRouteChildren: AccountBookingsRouteChildren = {
+  AccountBookingsRefRoute: AccountBookingsRefRoute,
+}
+
+const AccountBookingsRouteWithChildren = AccountBookingsRoute._addFileChildren(
+  AccountBookingsRouteChildren,
+)
+
+interface AccountItinerariesRouteChildren {
+  AccountItinerariesIdRoute: typeof AccountItinerariesIdRoute
+}
+
+const AccountItinerariesRouteChildren: AccountItinerariesRouteChildren = {
+  AccountItinerariesIdRoute: AccountItinerariesIdRoute,
+}
+
+const AccountItinerariesRouteWithChildren =
+  AccountItinerariesRoute._addFileChildren(AccountItinerariesRouteChildren)
+
+interface AccountPaymentsRouteChildren {
+  AccountPaymentsIdRoute: typeof AccountPaymentsIdRoute
+}
+
+const AccountPaymentsRouteChildren: AccountPaymentsRouteChildren = {
+  AccountPaymentsIdRoute: AccountPaymentsIdRoute,
+}
+
+const AccountPaymentsRouteWithChildren = AccountPaymentsRoute._addFileChildren(
+  AccountPaymentsRouteChildren,
+)
+
+interface AccountSupportRouteChildren {
+  AccountSupportTicketIdRoute: typeof AccountSupportTicketIdRoute
+}
+
+const AccountSupportRouteChildren: AccountSupportRouteChildren = {
+  AccountSupportTicketIdRoute: AccountSupportTicketIdRoute,
+}
+
+const AccountSupportRouteWithChildren = AccountSupportRoute._addFileChildren(
+  AccountSupportRouteChildren,
+)
+
+interface AccountRouteChildren {
+  AccountBookingsRoute: typeof AccountBookingsRouteWithChildren
+  AccountItinerariesRoute: typeof AccountItinerariesRouteWithChildren
+  AccountNotificationsRoute: typeof AccountNotificationsRoute
+  AccountPaymentsRoute: typeof AccountPaymentsRouteWithChildren
+  AccountPrivacyRoute: typeof AccountPrivacyRoute
+  AccountProfileRoute: typeof AccountProfileRoute
+  AccountReviewsRoute: typeof AccountReviewsRoute
+  AccountSavedRoute: typeof AccountSavedRoute
+  AccountSecurityRoute: typeof AccountSecurityRoute
+  AccountSupportRoute: typeof AccountSupportRouteWithChildren
+  AccountIndexRoute: typeof AccountIndexRoute
+}
+
+const AccountRouteChildren: AccountRouteChildren = {
+  AccountBookingsRoute: AccountBookingsRouteWithChildren,
+  AccountItinerariesRoute: AccountItinerariesRouteWithChildren,
+  AccountNotificationsRoute: AccountNotificationsRoute,
+  AccountPaymentsRoute: AccountPaymentsRouteWithChildren,
+  AccountPrivacyRoute: AccountPrivacyRoute,
+  AccountProfileRoute: AccountProfileRoute,
+  AccountReviewsRoute: AccountReviewsRoute,
+  AccountSavedRoute: AccountSavedRoute,
+  AccountSecurityRoute: AccountSecurityRoute,
+  AccountSupportRoute: AccountSupportRouteWithChildren,
+  AccountIndexRoute: AccountIndexRoute,
+}
+
+const AccountRouteWithChildren =
+  AccountRoute._addFileChildren(AccountRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  AccountRoute: AccountRoute,
+  AccountRoute: AccountRouteWithChildren,
   ContactRoute: ContactRoute,
   EventsRoute: EventsRoute,
   MapRoute: MapRoute,
