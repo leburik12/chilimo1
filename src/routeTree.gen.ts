@@ -28,6 +28,8 @@ import { Route as AccountReviewsRouteImport } from './routes/account.reviews'
 import { Route as AccountSavedRouteImport } from './routes/account.saved'
 import { Route as AccountSecurityRouteImport } from './routes/account.security'
 import { Route as AccountSupportRouteImport } from './routes/account.support'
+import { Route as AttractionsIndexRouteImport } from './routes/attractions.index'
+import { Route as AttractionsSlugRouteImport } from './routes/attractions.$slug'
 import { Route as AuthLoginRouteImport } from './routes/auth.login'
 import { Route as AuthRegisterRouteImport } from './routes/auth.register'
 import { Route as BookTourSlugRouteImport } from './routes/book.$tourSlug'
@@ -135,6 +137,16 @@ const AccountSupportRoute = AccountSupportRouteImport.update({
   path: '/support',
   getParentRoute: () => AccountRoute,
 } as any)
+const AttractionsIndexRoute = AttractionsIndexRouteImport.update({
+  id: '/attractions/',
+  path: '/attractions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AttractionsSlugRoute = AttractionsSlugRouteImport.update({
+  id: '/attractions/$slug',
+  path: '/attractions/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthLoginRoute = AuthLoginRouteImport.update({
   id: '/auth/login',
   path: '/auth/login',
@@ -210,12 +222,14 @@ export interface FileRoutesByFullPath {
   '/account/saved': typeof AccountSavedRoute
   '/account/security': typeof AccountSecurityRoute
   '/account/support': typeof AccountSupportRouteWithChildren
+  '/attractions/$slug': typeof AttractionsSlugRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
   '/book/$tourSlug': typeof BookTourSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/tours/$slug': typeof ToursSlugRoute
   '/account/': typeof AccountIndexRoute
+  '/attractions/': typeof AttractionsIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
   '/tours/': typeof ToursIndexRoute
   '/account/bookings/$ref': typeof AccountBookingsRefRoute
@@ -241,12 +255,14 @@ export interface FileRoutesByTo {
   '/account/saved': typeof AccountSavedRoute
   '/account/security': typeof AccountSecurityRoute
   '/account/support': typeof AccountSupportRouteWithChildren
+  '/attractions/$slug': typeof AttractionsSlugRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
   '/book/$tourSlug': typeof BookTourSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/tours/$slug': typeof ToursSlugRoute
   '/account': typeof AccountIndexRoute
+  '/attractions': typeof AttractionsIndexRoute
   '/destinations': typeof DestinationsIndexRoute
   '/tours': typeof ToursIndexRoute
   '/account/bookings/$ref': typeof AccountBookingsRefRoute
@@ -274,12 +290,14 @@ export interface FileRoutesById {
   '/account/saved': typeof AccountSavedRoute
   '/account/security': typeof AccountSecurityRoute
   '/account/support': typeof AccountSupportRouteWithChildren
+  '/attractions/$slug': typeof AttractionsSlugRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
   '/book/$tourSlug': typeof BookTourSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/tours/$slug': typeof ToursSlugRoute
   '/account/': typeof AccountIndexRoute
+  '/attractions/': typeof AttractionsIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
   '/tours/': typeof ToursIndexRoute
   '/account/bookings/$ref': typeof AccountBookingsRefRoute
@@ -308,12 +326,14 @@ export interface FileRouteTypes {
     | '/account/saved'
     | '/account/security'
     | '/account/support'
+    | '/attractions/$slug'
     | '/auth/login'
     | '/auth/register'
     | '/book/$tourSlug'
     | '/destinations/$slug'
     | '/tours/$slug'
     | '/account/'
+    | '/attractions/'
     | '/destinations/'
     | '/tours/'
     | '/account/bookings/$ref'
@@ -339,12 +359,14 @@ export interface FileRouteTypes {
     | '/account/saved'
     | '/account/security'
     | '/account/support'
+    | '/attractions/$slug'
     | '/auth/login'
     | '/auth/register'
     | '/book/$tourSlug'
     | '/destinations/$slug'
     | '/tours/$slug'
     | '/account'
+    | '/attractions'
     | '/destinations'
     | '/tours'
     | '/account/bookings/$ref'
@@ -371,12 +393,14 @@ export interface FileRouteTypes {
     | '/account/saved'
     | '/account/security'
     | '/account/support'
+    | '/attractions/$slug'
     | '/auth/login'
     | '/auth/register'
     | '/book/$tourSlug'
     | '/destinations/$slug'
     | '/tours/$slug'
     | '/account/'
+    | '/attractions/'
     | '/destinations/'
     | '/tours/'
     | '/account/bookings/$ref'
@@ -394,11 +418,13 @@ export interface RootRouteChildren {
   MapRoute: typeof MapRoute
   PlanATripRoute: typeof PlanATripRoute
   SearchRoute: typeof SearchRoute
+  AttractionsSlugRoute: typeof AttractionsSlugRoute
   AuthLoginRoute: typeof AuthLoginRoute
   AuthRegisterRoute: typeof AuthRegisterRoute
   BookTourSlugRoute: typeof BookTourSlugRoute
   DestinationsSlugRoute: typeof DestinationsSlugRoute
   ToursSlugRoute: typeof ToursSlugRoute
+  AttractionsIndexRoute: typeof AttractionsIndexRoute
   DestinationsIndexRoute: typeof DestinationsIndexRoute
   ToursIndexRoute: typeof ToursIndexRoute
 }
@@ -537,6 +563,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/account/support'
       preLoaderRoute: typeof AccountSupportRouteImport
       parentRoute: typeof AccountRoute
+    }
+    '/attractions/': {
+      id: '/attractions/'
+      path: '/attractions'
+      fullPath: '/attractions/'
+      preLoaderRoute: typeof AttractionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/attractions/$slug': {
+      id: '/attractions/$slug'
+      path: '/attractions/$slug'
+      fullPath: '/attractions/$slug'
+      preLoaderRoute: typeof AttractionsSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/auth/login': {
       id: '/auth/login'
@@ -705,11 +745,13 @@ const rootRouteChildren: RootRouteChildren = {
   MapRoute: MapRoute,
   PlanATripRoute: PlanATripRoute,
   SearchRoute: SearchRoute,
+  AttractionsSlugRoute: AttractionsSlugRoute,
   AuthLoginRoute: AuthLoginRoute,
   AuthRegisterRoute: AuthRegisterRoute,
   BookTourSlugRoute: BookTourSlugRoute,
   DestinationsSlugRoute: DestinationsSlugRoute,
   ToursSlugRoute: ToursSlugRoute,
+  AttractionsIndexRoute: AttractionsIndexRoute,
   DestinationsIndexRoute: DestinationsIndexRoute,
   ToursIndexRoute: ToursIndexRoute,
 }
