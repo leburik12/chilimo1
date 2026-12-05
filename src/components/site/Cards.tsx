@@ -1,12 +1,13 @@
 // src/components/site/Cards.tsx
 import { Link } from "@tanstack/react-router";
-import { Clock, Heart, MapPin, Star, Ticket, Users } from "lucide-react";
 import { useState } from "react";
 import type { Destination, EventItem, Tour } from "@/lib/data";
 import { formatPrice, images, findDestination } from "@/lib/data";
+import { type Hotel, hotelCategoryLabel, amenityLabel } from "@/lib/hotels";
 import type { Attraction } from "@/lib/attractions";
 import { attractionCategoryLabel } from "@/lib/attractions";
 import { cn } from "@/lib/utils";
+import { Clock, Heart, MapPin, Star, Users, BedDouble, Check, Ticket } from "lucide-react";
 
 /* ───────────── FavButton ───────────── */
 export function FavButton({ className }: { className?: string }) {
@@ -210,6 +211,72 @@ export function AttractionCard({ a }: { a: Attraction }) {
           </div>
           <span className="flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-[0.7rem] font-bold text-primary-foreground group-hover:opacity-90">
             <Ticket className="size-3" /> Book
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+export function HotelCard({ h }: { h: Hotel }) {
+  const imgSrc = h.image;
+  const lowestRoom = h.rooms.reduce((min, r) => r.priceUSD < min.priceUSD ? r : min, h.rooms[0]!);
+
+  return (
+    <Link
+      to="/hotels/$slug"
+      params={{ slug: h.slug }}
+      className="group flex flex-col overflow-hidden rounded-3xl border bg-card shadow-soft transition-shadow hover:shadow-lift"
+    >
+      <div className="relative aspect-[16/10] overflow-hidden">
+        <img
+          src={imgSrc}
+          alt={h.name}
+          loading="lazy"
+          className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+          <span className="rounded-full bg-card/95 px-2.5 py-1 text-[0.65rem] font-extrabold uppercase tracking-widest text-foreground shadow-soft backdrop-blur">
+            {hotelCategoryLabel[h.category]}
+          </span>
+          <span className="rounded-full bg-ink/80 px-2.5 py-1 text-[0.65rem] font-extrabold uppercase tracking-widest text-ink-foreground backdrop-blur">
+            {"★".repeat(h.starRating)}
+          </span>
+        </div>
+        {h.tags.includes("honeymoon") && (
+          <span className="absolute right-3 top-3 rounded-full bg-gold-gradient px-2.5 py-1 text-[0.65rem] font-extrabold uppercase tracking-widest text-gold-foreground shadow-soft">
+            Honeymoon
+          </span>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <p className="text-[0.65rem] font-bold uppercase tracking-widest text-primary">
+          {h.destinationSlug.replace(/-/g, " ")}
+        </p>
+        <h3 className="mt-1 line-clamp-2 font-display text-lg leading-snug group-hover:underline">
+          {h.name}
+        </h3>
+        <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{h.tagline}</p>
+        <div className="mt-3 flex flex-wrap items-center gap-3 text-xs font-semibold text-muted-foreground">
+          <span className="flex items-center gap-1">
+            <Star className="size-3.5 fill-gold text-gold" />
+            {h.rating} <span className="text-muted-foreground/70">({h.reviewCount})</span>
+          </span>
+          <span className="flex items-center gap-1"><BedDouble className="size-3.5" />{lowestRoom.bedType}</span>
+          {h.amenities.slice(0, 2).map((a) => (
+            <span key={a} className="flex items-center gap-1"><Check className="size-3.5 text-success" />{amenityLabel[a]}</span>
+          ))}
+        </div>
+        <div className="mt-auto flex items-end justify-between border-t pt-4 mt-4">
+          <div>
+            <p className="text-[0.65rem] uppercase tracking-widest text-muted-foreground">From</p>
+            <p className="font-display text-xl">
+              {formatPrice(h.priceFromUSD)}
+              <span className="text-[0.65rem] font-sans text-muted-foreground"> / night</span>
+            </p>
+          </div>
+          <span className="flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-[0.7rem] font-bold text-primary-foreground group-hover:opacity-90">
+            <BedDouble className="size-3" /> View rooms
           </span>
         </div>
       </div>

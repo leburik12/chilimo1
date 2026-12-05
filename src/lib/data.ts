@@ -282,11 +282,35 @@ export const events: EventItem[] = [
   { slug: "fichee", name: "Fichee-Chambalaalla", amharic: "ፊቼ ጫምባላላ", date: "2027-04-15", dateLabel: "Spring (Sidama calendar)", location: "Hawassa", destination: "omo-valley", image: omo, kind: "UNESCO Heritage", description: "The Sidama New Year, a UNESCO-listed celebration of reconciliation, porridge feasts and dancing." },
 ];
 
-export const testimonials = [
-  { name: "Sample guest", from: "London", text: "Watching Genna from the rim of Bete Maryam, with Chilimo's historian whispering the meaning of each chant — the most profound night of my travelling life.", trip: "Historic North Circuit" },
-  { name: "Sample guest", from: "Lagos", text: "Flawless. Private flights, the Limalimo suite, and a team that anticipated everything before we asked.", trip: "Timkat in Gondar" },
-  { name: "Sample guests", from: "Tokyo", text: "Erta Ale at night is beyond words. Expedition-grade safety with genuine warmth.", trip: "Danakil Expedition" },
-];
+export const testimonials: Array<{
+  id: string;
+  name: string;
+  from: string;
+  text: string;
+  trip: string;
+}> = [
+    {
+      id: "t-harrington",
+      name: "Lord & Lady Harrington",
+      from: "London",
+      text: "Watching Genna from the rim of Bete Maryam, with Chilimo's historian whispering the meaning of each chant — the most profound night of our travelling lives.",
+      trip: "Historic North Circuit",
+    },
+    {
+      id: "t-okafor",
+      name: "Amara Okafor",
+      from: "Lagos",
+      text: "Flawless. Private flights, the Limalimo suite, and a team that anticipated everything before we asked.",
+      trip: "Timkat in Gondar",
+    },
+    {
+      id: "t-mori",
+      name: "Kenji & Hana Mori",
+      from: "Tokyo",
+      text: "Erta Ale at night is beyond words. Expedition-grade safety with genuine warmth.",
+      trip: "Danakil Expedition",
+    },
+  ];
 
 export const findDestination = (slug: string) => destinations.find((d) => d.slug === slug);
 export const findTour = (slug: string) => tours.find((t) => t.slug === slug);

@@ -14,12 +14,14 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccountRouteImport } from './routes/account'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EventsRouteImport } from './routes/events'
+import { Route as ListYourPropertyRouteImport } from './routes/list-your-property'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as PlanATripRouteImport } from './routes/plan-a-trip'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as AccountIndexRouteImport } from './routes/account.index'
 import { Route as AccountBookingsRouteImport } from './routes/account.bookings'
 import { Route as AccountItinerariesRouteImport } from './routes/account.itineraries'
+import { Route as AccountListingsRouteImport } from './routes/account.listings'
 import { Route as AccountNotificationsRouteImport } from './routes/account.notifications'
 import { Route as AccountPaymentsRouteImport } from './routes/account.payments'
 import { Route as AccountPrivacyRouteImport } from './routes/account.privacy'
@@ -35,12 +37,18 @@ import { Route as AuthRegisterRouteImport } from './routes/auth.register'
 import { Route as BookTourSlugRouteImport } from './routes/book.$tourSlug'
 import { Route as DestinationsIndexRouteImport } from './routes/destinations.index'
 import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slug'
+import { Route as HotelsIndexRouteImport } from './routes/hotels.index'
+import { Route as HotelsSlugRouteImport } from './routes/hotels.$slug'
 import { Route as ToursIndexRouteImport } from './routes/tours.index'
 import { Route as ToursSlugRouteImport } from './routes/tours.$slug'
 import { Route as AccountBookingsRefRouteImport } from './routes/account.bookings.$ref'
 import { Route as AccountItinerariesIdRouteImport } from './routes/account.itineraries.$id'
+import { Route as AccountListingsIndexRouteImport } from './routes/account.listings.index'
+import { Route as AccountListingsSlugRouteImport } from './routes/account.listings.$slug'
 import { Route as AccountPaymentsIdRouteImport } from './routes/account.payments.$id'
 import { Route as AccountSupportTicketIdRouteImport } from './routes/account.support.$ticketId'
+import { Route as AccountListingsSlugIndexRouteImport } from './routes/account.listings.$slug.index'
+import { Route as AccountListingsSlugEditRouteImport } from './routes/account.listings.$slug.edit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -65,6 +73,11 @@ const ContactRoute = ContactRouteImport.update({
 const EventsRoute = EventsRouteImport.update({
   id: '/events',
   path: '/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ListYourPropertyRoute = ListYourPropertyRouteImport.update({
+  id: '/list-your-property',
+  path: '/list-your-property',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MapRoute = MapRouteImport.update({
@@ -95,6 +108,11 @@ const AccountBookingsRoute = AccountBookingsRouteImport.update({
 const AccountItinerariesRoute = AccountItinerariesRouteImport.update({
   id: '/itineraries',
   path: '/itineraries',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountListingsRoute = AccountListingsRouteImport.update({
+  id: '/listings',
+  path: '/listings',
   getParentRoute: () => AccountRoute,
 } as any)
 const AccountNotificationsRoute = AccountNotificationsRouteImport.update({
@@ -172,6 +190,16 @@ const DestinationsSlugRoute = DestinationsSlugRouteImport.update({
   path: '/destinations/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HotelsIndexRoute = HotelsIndexRouteImport.update({
+  id: '/hotels/',
+  path: '/hotels/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HotelsSlugRoute = HotelsSlugRouteImport.update({
+  id: '/hotels/$slug',
+  path: '/hotels/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToursIndexRoute = ToursIndexRouteImport.update({
   id: '/tours/',
   path: '/tours/',
@@ -192,6 +220,16 @@ const AccountItinerariesIdRoute = AccountItinerariesIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => AccountItinerariesRoute,
 } as any)
+const AccountListingsIndexRoute = AccountListingsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AccountListingsRoute,
+} as any)
+const AccountListingsSlugRoute = AccountListingsSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => AccountListingsRoute,
+} as any)
 const AccountPaymentsIdRoute = AccountPaymentsIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -202,6 +240,17 @@ const AccountSupportTicketIdRoute = AccountSupportTicketIdRouteImport.update({
   path: '/$ticketId',
   getParentRoute: () => AccountSupportRoute,
 } as any)
+const AccountListingsSlugIndexRoute =
+  AccountListingsSlugIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AccountListingsSlugRoute,
+  } as any)
+const AccountListingsSlugEditRoute = AccountListingsSlugEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => AccountListingsSlugRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -209,11 +258,13 @@ export interface FileRoutesByFullPath {
   '/account': typeof AccountRouteWithChildren
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
+  '/list-your-property': typeof ListYourPropertyRoute
   '/map': typeof MapRoute
   '/plan-a-trip': typeof PlanATripRoute
   '/search': typeof SearchRoute
   '/account/bookings': typeof AccountBookingsRouteWithChildren
   '/account/itineraries': typeof AccountItinerariesRouteWithChildren
+  '/account/listings': typeof AccountListingsRouteWithChildren
   '/account/notifications': typeof AccountNotificationsRoute
   '/account/payments': typeof AccountPaymentsRouteWithChildren
   '/account/privacy': typeof AccountPrivacyRoute
@@ -227,21 +278,28 @@ export interface FileRoutesByFullPath {
   '/auth/register': typeof AuthRegisterRoute
   '/book/$tourSlug': typeof BookTourSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
+  '/hotels/$slug': typeof HotelsSlugRoute
   '/tours/$slug': typeof ToursSlugRoute
   '/account/': typeof AccountIndexRoute
   '/attractions/': typeof AttractionsIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
+  '/hotels/': typeof HotelsIndexRoute
   '/tours/': typeof ToursIndexRoute
   '/account/bookings/$ref': typeof AccountBookingsRefRoute
   '/account/itineraries/$id': typeof AccountItinerariesIdRoute
+  '/account/listings/$slug': typeof AccountListingsSlugRouteWithChildren
   '/account/payments/$id': typeof AccountPaymentsIdRoute
   '/account/support/$ticketId': typeof AccountSupportTicketIdRoute
+  '/account/listings/': typeof AccountListingsIndexRoute
+  '/account/listings/$slug/edit': typeof AccountListingsSlugEditRoute
+  '/account/listings/$slug/': typeof AccountListingsSlugIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
+  '/list-your-property': typeof ListYourPropertyRoute
   '/map': typeof MapRoute
   '/plan-a-trip': typeof PlanATripRoute
   '/search': typeof SearchRoute
@@ -260,15 +318,20 @@ export interface FileRoutesByTo {
   '/auth/register': typeof AuthRegisterRoute
   '/book/$tourSlug': typeof BookTourSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
+  '/hotels/$slug': typeof HotelsSlugRoute
   '/tours/$slug': typeof ToursSlugRoute
   '/account': typeof AccountIndexRoute
   '/attractions': typeof AttractionsIndexRoute
   '/destinations': typeof DestinationsIndexRoute
+  '/hotels': typeof HotelsIndexRoute
   '/tours': typeof ToursIndexRoute
   '/account/bookings/$ref': typeof AccountBookingsRefRoute
   '/account/itineraries/$id': typeof AccountItinerariesIdRoute
   '/account/payments/$id': typeof AccountPaymentsIdRoute
   '/account/support/$ticketId': typeof AccountSupportTicketIdRoute
+  '/account/listings': typeof AccountListingsIndexRoute
+  '/account/listings/$slug/edit': typeof AccountListingsSlugEditRoute
+  '/account/listings/$slug': typeof AccountListingsSlugIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -277,11 +340,13 @@ export interface FileRoutesById {
   '/account': typeof AccountRouteWithChildren
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
+  '/list-your-property': typeof ListYourPropertyRoute
   '/map': typeof MapRoute
   '/plan-a-trip': typeof PlanATripRoute
   '/search': typeof SearchRoute
   '/account/bookings': typeof AccountBookingsRouteWithChildren
   '/account/itineraries': typeof AccountItinerariesRouteWithChildren
+  '/account/listings': typeof AccountListingsRouteWithChildren
   '/account/notifications': typeof AccountNotificationsRoute
   '/account/payments': typeof AccountPaymentsRouteWithChildren
   '/account/privacy': typeof AccountPrivacyRoute
@@ -295,15 +360,21 @@ export interface FileRoutesById {
   '/auth/register': typeof AuthRegisterRoute
   '/book/$tourSlug': typeof BookTourSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
+  '/hotels/$slug': typeof HotelsSlugRoute
   '/tours/$slug': typeof ToursSlugRoute
   '/account/': typeof AccountIndexRoute
   '/attractions/': typeof AttractionsIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
+  '/hotels/': typeof HotelsIndexRoute
   '/tours/': typeof ToursIndexRoute
   '/account/bookings/$ref': typeof AccountBookingsRefRoute
   '/account/itineraries/$id': typeof AccountItinerariesIdRoute
+  '/account/listings/$slug': typeof AccountListingsSlugRouteWithChildren
   '/account/payments/$id': typeof AccountPaymentsIdRoute
   '/account/support/$ticketId': typeof AccountSupportTicketIdRoute
+  '/account/listings/': typeof AccountListingsIndexRoute
+  '/account/listings/$slug/edit': typeof AccountListingsSlugEditRoute
+  '/account/listings/$slug/': typeof AccountListingsSlugIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -313,11 +384,13 @@ export interface FileRouteTypes {
     | '/account'
     | '/contact'
     | '/events'
+    | '/list-your-property'
     | '/map'
     | '/plan-a-trip'
     | '/search'
     | '/account/bookings'
     | '/account/itineraries'
+    | '/account/listings'
     | '/account/notifications'
     | '/account/payments'
     | '/account/privacy'
@@ -331,21 +404,28 @@ export interface FileRouteTypes {
     | '/auth/register'
     | '/book/$tourSlug'
     | '/destinations/$slug'
+    | '/hotels/$slug'
     | '/tours/$slug'
     | '/account/'
     | '/attractions/'
     | '/destinations/'
+    | '/hotels/'
     | '/tours/'
     | '/account/bookings/$ref'
     | '/account/itineraries/$id'
+    | '/account/listings/$slug'
     | '/account/payments/$id'
     | '/account/support/$ticketId'
+    | '/account/listings/'
+    | '/account/listings/$slug/edit'
+    | '/account/listings/$slug/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/contact'
     | '/events'
+    | '/list-your-property'
     | '/map'
     | '/plan-a-trip'
     | '/search'
@@ -364,15 +444,20 @@ export interface FileRouteTypes {
     | '/auth/register'
     | '/book/$tourSlug'
     | '/destinations/$slug'
+    | '/hotels/$slug'
     | '/tours/$slug'
     | '/account'
     | '/attractions'
     | '/destinations'
+    | '/hotels'
     | '/tours'
     | '/account/bookings/$ref'
     | '/account/itineraries/$id'
     | '/account/payments/$id'
     | '/account/support/$ticketId'
+    | '/account/listings'
+    | '/account/listings/$slug/edit'
+    | '/account/listings/$slug'
   id:
     | '__root__'
     | '/'
@@ -380,11 +465,13 @@ export interface FileRouteTypes {
     | '/account'
     | '/contact'
     | '/events'
+    | '/list-your-property'
     | '/map'
     | '/plan-a-trip'
     | '/search'
     | '/account/bookings'
     | '/account/itineraries'
+    | '/account/listings'
     | '/account/notifications'
     | '/account/payments'
     | '/account/privacy'
@@ -398,15 +485,21 @@ export interface FileRouteTypes {
     | '/auth/register'
     | '/book/$tourSlug'
     | '/destinations/$slug'
+    | '/hotels/$slug'
     | '/tours/$slug'
     | '/account/'
     | '/attractions/'
     | '/destinations/'
+    | '/hotels/'
     | '/tours/'
     | '/account/bookings/$ref'
     | '/account/itineraries/$id'
+    | '/account/listings/$slug'
     | '/account/payments/$id'
     | '/account/support/$ticketId'
+    | '/account/listings/'
+    | '/account/listings/$slug/edit'
+    | '/account/listings/$slug/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -415,6 +508,7 @@ export interface RootRouteChildren {
   AccountRoute: typeof AccountRouteWithChildren
   ContactRoute: typeof ContactRoute
   EventsRoute: typeof EventsRoute
+  ListYourPropertyRoute: typeof ListYourPropertyRoute
   MapRoute: typeof MapRoute
   PlanATripRoute: typeof PlanATripRoute
   SearchRoute: typeof SearchRoute
@@ -423,9 +517,11 @@ export interface RootRouteChildren {
   AuthRegisterRoute: typeof AuthRegisterRoute
   BookTourSlugRoute: typeof BookTourSlugRoute
   DestinationsSlugRoute: typeof DestinationsSlugRoute
+  HotelsSlugRoute: typeof HotelsSlugRoute
   ToursSlugRoute: typeof ToursSlugRoute
   AttractionsIndexRoute: typeof AttractionsIndexRoute
   DestinationsIndexRoute: typeof DestinationsIndexRoute
+  HotelsIndexRoute: typeof HotelsIndexRoute
   ToursIndexRoute: typeof ToursIndexRoute
 }
 
@@ -464,6 +560,13 @@ declare module '@tanstack/react-router' {
       path: '/events'
       fullPath: '/events'
       preLoaderRoute: typeof EventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/list-your-property': {
+      id: '/list-your-property'
+      path: '/list-your-property'
+      fullPath: '/list-your-property'
+      preLoaderRoute: typeof ListYourPropertyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/map': {
@@ -506,6 +609,13 @@ declare module '@tanstack/react-router' {
       path: '/itineraries'
       fullPath: '/account/itineraries'
       preLoaderRoute: typeof AccountItinerariesRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/listings': {
+      id: '/account/listings'
+      path: '/listings'
+      fullPath: '/account/listings'
+      preLoaderRoute: typeof AccountListingsRouteImport
       parentRoute: typeof AccountRoute
     }
     '/account/notifications': {
@@ -613,6 +723,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DestinationsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hotels/': {
+      id: '/hotels/'
+      path: '/hotels'
+      fullPath: '/hotels/'
+      preLoaderRoute: typeof HotelsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hotels/$slug': {
+      id: '/hotels/$slug'
+      path: '/hotels/$slug'
+      fullPath: '/hotels/$slug'
+      preLoaderRoute: typeof HotelsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tours/': {
       id: '/tours/'
       path: '/tours'
@@ -641,6 +765,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountItinerariesIdRouteImport
       parentRoute: typeof AccountItinerariesRoute
     }
+    '/account/listings/': {
+      id: '/account/listings/'
+      path: '/'
+      fullPath: '/account/listings/'
+      preLoaderRoute: typeof AccountListingsIndexRouteImport
+      parentRoute: typeof AccountListingsRoute
+    }
+    '/account/listings/$slug': {
+      id: '/account/listings/$slug'
+      path: '/$slug'
+      fullPath: '/account/listings/$slug'
+      preLoaderRoute: typeof AccountListingsSlugRouteImport
+      parentRoute: typeof AccountListingsRoute
+    }
     '/account/payments/$id': {
       id: '/account/payments/$id'
       path: '/$id'
@@ -654,6 +792,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/account/support/$ticketId'
       preLoaderRoute: typeof AccountSupportTicketIdRouteImport
       parentRoute: typeof AccountSupportRoute
+    }
+    '/account/listings/$slug/': {
+      id: '/account/listings/$slug/'
+      path: '/'
+      fullPath: '/account/listings/$slug/'
+      preLoaderRoute: typeof AccountListingsSlugIndexRouteImport
+      parentRoute: typeof AccountListingsSlugRoute
+    }
+    '/account/listings/$slug/edit': {
+      id: '/account/listings/$slug/edit'
+      path: '/edit'
+      fullPath: '/account/listings/$slug/edit'
+      preLoaderRoute: typeof AccountListingsSlugEditRouteImport
+      parentRoute: typeof AccountListingsSlugRoute
     }
   }
 }
@@ -680,6 +832,33 @@ const AccountItinerariesRouteChildren: AccountItinerariesRouteChildren = {
 
 const AccountItinerariesRouteWithChildren =
   AccountItinerariesRoute._addFileChildren(AccountItinerariesRouteChildren)
+
+interface AccountListingsSlugRouteChildren {
+  AccountListingsSlugEditRoute: typeof AccountListingsSlugEditRoute
+  AccountListingsSlugIndexRoute: typeof AccountListingsSlugIndexRoute
+}
+
+const AccountListingsSlugRouteChildren: AccountListingsSlugRouteChildren = {
+  AccountListingsSlugEditRoute: AccountListingsSlugEditRoute,
+  AccountListingsSlugIndexRoute: AccountListingsSlugIndexRoute,
+}
+
+const AccountListingsSlugRouteWithChildren =
+  AccountListingsSlugRoute._addFileChildren(AccountListingsSlugRouteChildren)
+
+interface AccountListingsRouteChildren {
+  AccountListingsSlugRoute: typeof AccountListingsSlugRouteWithChildren
+  AccountListingsIndexRoute: typeof AccountListingsIndexRoute
+}
+
+const AccountListingsRouteChildren: AccountListingsRouteChildren = {
+  AccountListingsSlugRoute: AccountListingsSlugRouteWithChildren,
+  AccountListingsIndexRoute: AccountListingsIndexRoute,
+}
+
+const AccountListingsRouteWithChildren = AccountListingsRoute._addFileChildren(
+  AccountListingsRouteChildren,
+)
 
 interface AccountPaymentsRouteChildren {
   AccountPaymentsIdRoute: typeof AccountPaymentsIdRoute
@@ -708,6 +887,7 @@ const AccountSupportRouteWithChildren = AccountSupportRoute._addFileChildren(
 interface AccountRouteChildren {
   AccountBookingsRoute: typeof AccountBookingsRouteWithChildren
   AccountItinerariesRoute: typeof AccountItinerariesRouteWithChildren
+  AccountListingsRoute: typeof AccountListingsRouteWithChildren
   AccountNotificationsRoute: typeof AccountNotificationsRoute
   AccountPaymentsRoute: typeof AccountPaymentsRouteWithChildren
   AccountPrivacyRoute: typeof AccountPrivacyRoute
@@ -722,6 +902,7 @@ interface AccountRouteChildren {
 const AccountRouteChildren: AccountRouteChildren = {
   AccountBookingsRoute: AccountBookingsRouteWithChildren,
   AccountItinerariesRoute: AccountItinerariesRouteWithChildren,
+  AccountListingsRoute: AccountListingsRouteWithChildren,
   AccountNotificationsRoute: AccountNotificationsRoute,
   AccountPaymentsRoute: AccountPaymentsRouteWithChildren,
   AccountPrivacyRoute: AccountPrivacyRoute,
@@ -742,6 +923,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountRoute: AccountRouteWithChildren,
   ContactRoute: ContactRoute,
   EventsRoute: EventsRoute,
+  ListYourPropertyRoute: ListYourPropertyRoute,
   MapRoute: MapRoute,
   PlanATripRoute: PlanATripRoute,
   SearchRoute: SearchRoute,
@@ -750,9 +932,11 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRegisterRoute: AuthRegisterRoute,
   BookTourSlugRoute: BookTourSlugRoute,
   DestinationsSlugRoute: DestinationsSlugRoute,
+  HotelsSlugRoute: HotelsSlugRoute,
   ToursSlugRoute: ToursSlugRoute,
   AttractionsIndexRoute: AttractionsIndexRoute,
   DestinationsIndexRoute: DestinationsIndexRoute,
+  HotelsIndexRoute: HotelsIndexRoute,
   ToursIndexRoute: ToursIndexRoute,
 }
 export const routeTree = rootRouteImport

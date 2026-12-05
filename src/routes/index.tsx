@@ -118,7 +118,7 @@ function Home() {
           <SectionHead eyebrow="Guests" title="Words from the road" />
           <div className="grid gap-6 md:grid-cols-3">
             {testimonials.map((t) => (
-              <figure key={t.name} className="rounded-3xl bg-card p-8 shadow-soft">
+              <figure key={t.id} className="rounded-3xl bg-card p-8 shadow-soft">
                 <Quote className="size-8 text-gold" />
                 <blockquote className="mt-4 font-display text-lg leading-relaxed">“{t.text}”</blockquote>
                 <figcaption className="mt-6 text-sm"><b>{t.name}</b> · {t.from}<span className="block text-xs text-primary">{t.trip}</span></figcaption>
