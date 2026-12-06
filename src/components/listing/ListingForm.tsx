@@ -199,9 +199,15 @@ export function ListingForm({ initialData, isEditMode = false, onSubmit }: Listi
                                         </div>
                                     </div>
 
-                                    <Suspense fallback={<div className="h-72 rounded-2xl border bg-secondary/30" />}>
-                                        <LocationPicker lat={draft.lat} lng={draft.lng} onChange={(lat, lng) => updateDraft({ lat, lng })} />
-                                    </Suspense>
+                                    <ClientOnly fallback={<div className="h-72 rounded-2xl border bg-secondary/30" />}>
+                                        <Suspense fallback={<div className="h-72 rounded-2xl border bg-secondary/30" />}>
+                                            <LocationPicker
+                                                lat={draft.lat}
+                                                lng={draft.lng}
+                                                onChange={(lat, lng) => updateDraft({ lat, lng })}
+                                            />
+                                        </Suspense>
+                                    </ClientOnly>
                                     {/* <LocationPicker lat={draft.lat} lng={draft.lng} onChange={(lat, lng) => updateDraft({ lat, lng })} /> */}
                                 </div>
                             )}
