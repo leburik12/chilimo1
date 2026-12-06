@@ -13,7 +13,12 @@ import { ListingDraft, PropertyFamily, UploadedDoc } from "@/lib/listing-draft";
 import {
     ETHIOPIA_REGIONS, getCitiesForRegion, getSubCitiesForCity, getCityCoords,
 } from "@/lib/ethiopia-locations";
-import { LocationPicker } from "./LocationPicker";
+// import { LocationPicker } from "./LocationPicker";
+import { lazy, Suspense } from "react";
+
+const LocationPicker = lazy(() =>
+    import("./LocationPicker").then(m => ({ default: m.LocationPicker }))
+);
 
 const STEPS = [
     { id: "type", title: "Property Type", icon: Building2 },
@@ -193,7 +198,11 @@ export function ListingForm({ initialData, isEditMode = false, onSubmit }: Listi
                                             </select>
                                         </div>
                                     </div>
-                                    <LocationPicker lat={draft.lat} lng={draft.lng} onChange={(lat, lng) => updateDraft({ lat, lng })} />
+
+                                    <Suspense fallback={<div className="h-72 rounded-2xl border bg-secondary/30" />}>
+                                        <LocationPicker lat={draft.lat} lng={draft.lng} onChange={(lat, lng) => updateDraft({ lat, lng })} />
+                                    </Suspense>
+                                    {/* <LocationPicker lat={draft.lat} lng={draft.lng} onChange={(lat, lng) => updateDraft({ lat, lng })} /> */}
                                 </div>
                             )}
 
