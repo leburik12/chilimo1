@@ -15,6 +15,7 @@ import {
 } from "@/lib/ethiopia-locations";
 // import { LocationPicker } from "./LocationPicker";
 import { lazy, Suspense } from "react";
+import { ClientOnly } from "@tanstack/react-router";
 
 const LocationPicker = lazy(() =>
     import("./LocationPicker").then(m => ({ default: m.LocationPicker }))
